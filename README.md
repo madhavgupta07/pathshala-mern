@@ -70,6 +70,15 @@ Role-protected (`requireAdmin`) content management with tabs for:
   - `GET/POST /api/admin/quizzes`, `PUT/DELETE /api/admin/quizzes/:id`
   - `GET /api/admin/users`, `PATCH /api/admin/users/:id/role`
 
+## Deploying to Vercel
+The repo is configured for full-stack Vercel deployment (`vercel.json`, `api/index.js`, npm workspaces):
+- Frontend: Vite build from `client`, SPA rewrites to `index.html`.
+- API: `/api/(.*)` rewrites to the serverless Node function `api/index.js`.
+- Set `MONGO_URI` (hosted MongoDB, e.g. MongoDB Atlas) and `JWT_SECRET` in Vercel → Project → Settings → Environment Variables.
+- In MongoDB Atlas → **Network Access**, allow Vercel's serverless egress IPs (or `0.0.0.0/0` for testing) — otherwise API requests fail with `Database unavailable`.
+- Seed the hosted database once with `MONGO_URI="<atlas-uri>" npm run seed --prefix server`.
+- Optionally set `CLIENT_ORIGIN` to your production URL; when unset, CORS allows any origin.
+
 ## Notes before production
 - Content is a study-oriented BPSC curriculum compilation; verify current affairs and exam notifications against official BPSC sources.
 - Configure HTTPS, secure cookie/token strategy, rate limiting, request validation, logging and backups before public launch.
