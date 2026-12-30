@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, Outlet } from 'react-router-dom';
 import { BookOpen, CheckSquare, Library, ChartNoAxesColumn, Shield, LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
