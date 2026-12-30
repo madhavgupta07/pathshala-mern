@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { getSubjects, getTopics, getLessons, getLesson, getLibraryOverview, searchLibrary } from '../controllers/contentController.js';
+const router = Router();
+router.get('/library', getLibraryOverview);
+router.get('/search', searchLibrary);
+router.get('/subjects', getSubjects);
+router.get('/subjects/:slug/topics', getTopics);
+router.get('/lessons', getLessons);
+router.get('/lessons/:id', getLesson);
+export default router;
