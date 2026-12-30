@@ -8,8 +8,7 @@ import quizRoutes from './routes/quizRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 
 const app = express();
-const allowed = [process.env.CLIENT_ORIGIN, 'http://localhost:5173', 'http://localhost:3000'].filter(Boolean);
-app.use(cors({ origin: (origin, cb) => (!origin || allowed.includes(origin) || process.env.VERCEL) ? cb(null, true) : cb(null, true) }));
+app.use(cors({ origin: process.env.CLIENT_ORIGIN ? [process.env.CLIENT_ORIGIN, 'http://localhost:5173'] : true }));
 app.use(express.json({ limit: '1mb' }));
 app.use(morgan(process.env.VERCEL ? 'tiny' : 'dev'));
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'pathshala-api' }));
